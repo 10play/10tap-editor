@@ -36,15 +36,15 @@ jobs:
           ln -sfn ../../conventional-changelog/node_modules/conventional-changelog-conventionalcommits \
             node_modules/conventional-changelog-preset-loader/node_modules/conventional-changelog-conventionalcommits
 
-      # package.json is already 1.1.0. Pass that version so this stays 1.1.0
-      # instead of the recommended minor bump to 1.2.0.
+      # The version is explicit: this workflow releases without the CI jobs, so
+      # it must not publish anything but the version it was set up for.
       - name: Release
         run: |
-          node ./node_modules/release-it/bin/release-it.js --ci 1.1.0 --npm.skipChecks --npm.allowSameVersion
-          for i in 1 2 3 4 5 6 7 8 9 10; do
+          node ./node_modules/release-it/bin/release-it.js --ci 1.2.0 --npm.skipChecks
+          for i in $(seq 1 60); do
             v=$(npm view @10play/tentap-editor version --cache "$RUNNER_TEMP/npm-view-$i")
             echo "registry version: $v"
-            if [ "$v" = "1.1.0" ]; then
+            if [ "$v" = "1.2.0" ]; then
               exit 0
             fi
             sleep 10
