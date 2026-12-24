@@ -74,5 +74,7 @@ export default defineConfig({
     outDir: 'build',
     // The editor HTML is inlined as one large string.
     chunkSizeWarningLimit: 4096,
+    // Rollup 4.64 does not finish tree-shaking this app.
+    rollupOptions: { treeshake: false },
   },
 });
