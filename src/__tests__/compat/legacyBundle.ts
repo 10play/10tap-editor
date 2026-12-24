@@ -110,6 +110,7 @@ export const loadEditorPage = (
 ): EditorPage => {
   const messages: WebMessage[] = [];
   const errors: Error[] = [];
+  let listening = false;
   const virtualConsole = new VirtualConsole().on('jsdomError', (error) => {
     errors.push(error);
   });
@@ -122,6 +123,13 @@ export const loadEditorPage = (
     virtualConsole,
     beforeParse: (window) => {
       installBrowserStubs(window);
+      const addEventListener = window.addEventListener.bind(window);
+      window.addEventListener = (
+        ...args: Parameters<typeof addEventListener>
+      ) => {
+        addEventListener(...args);
+        if (args[0] === 'message') listening = true;
+      };
       (window as PageWindow).ReactNativeWebView = {
         postMessage: (data: string) => {
           messages.push(JSON.parse(data) as WebMessage);
@@ -145,7 +153,10 @@ export const loadEditorPage = (
     new Promise((resolve, reject) => {
       const deadline = Date.now() + timeoutMs;
       const check = () => {
-        const match = messages.find(predicate);
+        // Old bundles post `editor-ready` before the effect that listens for
+        // messages runs, and a message sent in between is lost. The native
+        // side waits for that too (EditorController.onEditorReady).
+        const match = listening && messages.find(predicate);
         if (match) resolve(match);
         else if (Date.now() > deadline) {
           reject(
