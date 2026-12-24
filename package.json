@@ -132,9 +132,9 @@
     "vitest": "^3.2.4"
   },
   "resolutions": {
-    "prosemirror-model": "1.25.4",
+    "prosemirror-model": "1.25.11",
     "prosemirror-state": "1.4.3",
-    "prosemirror-view": "1.41.3",
+    "prosemirror-view": "1.42.3",
     "prosemirror-transform": "1.10.5"
   },
   "peerDependencies": {
