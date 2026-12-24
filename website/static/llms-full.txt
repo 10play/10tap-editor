@@ -38,6 +38,8 @@ cd ios && pod install
 
 With Expo: `npx expo install @10play/tentap-editor react-native-webview`. The editor works in Expo Go; for the native custom keyboard driver use a [development build](https://docs.expo.dev/develop/development-builds/introduction/).
 
+If your iOS app uses Swift Package Manager instead of CocoaPods, follow [these steps](https://10play.github.io/10tap-editor/docs/setup/installation#swift-package-manager) in place of `pod install`.
+
 See [Installation](https://10play.github.io/10tap-editor/docs/setup/installation) for the details and the supported versions. Upgrading from an older version? See the [1.1 migration guide](https://10play.github.io/10tap-editor/docs/migrations/v1.1).
 
 ## Usage
@@ -270,11 +272,11 @@ yarn add @10play/tentap-editor react-native-webview
 cd ios && pod install
 ```
 
-Then rebuild your app (`yarn ios` / `yarn android`).
+If your app uses Swift Package Manager instead of CocoaPods, follow [Swift Package Manager](https://10play.github.io/10tap-editor/docs/setup/installation#swift-package-manager) in place of `pod install`. Then rebuild your app (`yarn ios` / `yarn android`).
 
-The package contains a small native module (`TenTapKeyboard`) used by [custom keyboards](https://10play.github.io/10tap-editor/docs/examples/customKeyboard). It is autolinked: `pod install` adds it on iOS and Gradle picks it up on Android, with no changes to your native code. The editor itself doesn't depend on it. If it is missing, for example in a build made before you installed the package, everything keeps working and custom keyboards use a JavaScript fallback driver.
+The package contains a small native module (`TenTapKeyboard`) used by [custom keyboards](https://10play.github.io/10tap-editor/docs/examples/customKeyboard). It is autolinked: `pod install` or Swift Package Manager adds it on iOS and Gradle picks it up on Android, with no changes to your native code. The editor itself doesn't depend on it. If it is missing, for example in a build made before you installed the package, everything keeps working and custom keyboards use a JavaScript fallback driver.
 
-After upgrading the package, run `pod install` again and rebuild, so the native module matches the JavaScript.
+After upgrading the package, run `pod install` (or `npx react-native spm update`) again and rebuild, so the native module matches the JavaScript.
 
 ## Expo
 
@@ -282,10 +284,19 @@ After upgrading the package, run `pod install` again and rebuild, so the native 
 npx expo install @10play/tentap-editor react-native-webview
 ```
 
+If your project uses Swift Package Manager, also follow [Swift Package Manager](https://10play.github.io/10tap-editor/docs/setup/installation#swift-package-manager).
+
 - **Development build / prebuild (recommended):** everything works, including the native keyboard driver. No config plugin is needed. Rebuild your [development build](https://docs.expo.dev/develop/development-builds/introduction/) (`npx expo run:ios`, `npx expo run:android`, or EAS) after installing or upgrading. If you commit the native folders, run `npx expo prebuild` again.
 - **Expo Go:** the editor works. Expo Go can't load the native module, so custom keyboards use the JavaScript fallback driver automatically (see [Expo Go and the fallback driver](https://10play.github.io/10tap-editor/docs/examples/customKeyboard#expo-go-and-the-fallback-driver)). Expo Go also ships its own react-native-webview version, so test [an editor inside a ScrollView](https://10play.github.io/10tap-editor/docs/examples/scrollView) in a development build.
 
 The [advanced setup](https://10play.github.io/10tap-editor/docs/setup/advancedSetup) also needs a development build.
+
+## Swift Package Manager
+
+CocoaPods keeps working as before. iOS apps that use React Native's Swift Package Manager setup instead need **React Native 0.88 or newer** and **react-native-webview 17.2.0 or newer**, the first version with Swift Package Manager support.
+
+- **React Native CLI:** after installing or upgrading, run `npx react-native spm update` instead of `pod install`.
+- **Expo SDK 59 or newer**, with `ios.useCocoaPods` set to `false` in the app config: run `npx expo install react-native-webview@^17.2.0`, because Expo may pick an older version. Then run `npx expo prebuild`.
 
 Now you're ready to add tentap to your app! Continue with [Keyboard and caret](https://10play.github.io/10tap-editor/docs/setup/keyboard) for the screen layout, or jump to the [basic example](https://10play.github.io/10tap-editor/docs/examples/basic).
 

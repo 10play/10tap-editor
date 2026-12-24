@@ -34,13 +34,15 @@ After years of developing rich text editors for mobile, we realized that there i
 ## React Native
 
 1. `yarn add @10play/tentap-editor react-native-webview`
-2. `cd ios && pod install`
+2. `cd ios && pod install`, or `npx react-native spm update` if your app uses [Swift Package Manager](https://10play.github.io/10tap-editor/docs/setup/installation#swift-package-manager)
 
 The package includes a small native module (`TenTapKeyboard`) used by custom keyboards. It is autolinked, so you only need to rebuild your app after installing or upgrading. The editor itself works without it.
 
 ## Expo
 
 `npx expo install @10play/tentap-editor react-native-webview`
+
+If your project uses [Swift Package Manager](https://10play.github.io/10tap-editor/docs/setup/installation#swift-package-manager) (`ios.useCocoaPods: false`), also run `npx expo install react-native-webview@^17.2.0`.
 
 - **Dev client / prebuild:** everything works, including the native keyboard driver. No config plugin is needed; rebuild your [development build](https://docs.expo.dev/develop/development-builds/introduction/) after installing or upgrading. The advanced setup also needs a dev client.
 - **Expo Go:** the editor works, and custom keyboards use a JavaScript fallback (see [Expo Go and the fallback driver](https://10play.github.io/10tap-editor/docs/examples/customKeyboard#expo-go-and-the-fallback-driver)).

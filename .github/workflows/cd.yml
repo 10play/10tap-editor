@@ -8,6 +8,7 @@ on:
       - 'android/**'
       - 'package.json'
       - 'tentap.podspec'
+      - 'Package.swift'
     branches:
       - main
 

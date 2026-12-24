@@ -42,6 +42,8 @@ cd ios && pod install
 
 With Expo: `npx expo install @10play/tentap-editor react-native-webview`. The editor works in Expo Go; for the native custom keyboard driver use a [development build](https://docs.expo.dev/develop/development-builds/introduction/).
 
+If your iOS app uses Swift Package Manager instead of CocoaPods, follow [these steps](./setup/installation.md#swift-package-manager) in place of `pod install`.
+
 See [Installation](./setup/installation.md) for the details and the supported versions. Upgrading from an older version? See the [1.1 migration guide](./migrations/v1.1.md).
 
 ## Usage
