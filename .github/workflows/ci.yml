@@ -197,6 +197,9 @@ jobs:
         with:
           xcode-version: latest-stable
 
+      - name: Check the Swift package manifest
+        run: yarn check:swiftpm
+
       - name: Build the editor
         run: yarn editor:build
 

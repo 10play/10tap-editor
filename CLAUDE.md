@@ -12,7 +12,7 @@ Yarn 3 workspaces: the library at the root, plus `example/` (bare RN 0.81, new a
 - `src/bridges/`: one `BridgeExtension` per feature (`base.ts`). Each bridge pairs a TipTap extension and its web handler (`onBridgeMessage`, `extendEditorState`) with native commands (`extendEditorInstance`) and CSS. `StarterKit.ts` exports `TenTapStartKit`.
 - `src/RichText/`: the public React Native API. It covers `RichText.tsx` (the WebView host), `useEditorBridge`, `useBridgeState`, `useEditorContent`, `useScrollToCaret`, `keyboardAccessories.ts` (`useKeyboardAccessory`), `Toolbar/` and the theme.
 - `src/RichText/Keyboard/`: the custom keyboard: `CustomKeyboard`, `ColorKeyboard`, `EditorKeyboardAvoidingView`, `TenTapView` and `keyboardSession.ts`. `drivers.ts` has three drivers. `native` uses the native module. `fallback` uses no native code: it sets `inputmode="none"` and, on Android, uses a hidden `TextInput`, so it works in Expo Go. `inline` is for web. The toolbar is placed from the measured keyboard geometry.
-- Native module: `ios/TenTapKeyboard.mm` and `android/src/main/java/com/tentap/` (`TenTapKeyboardModule`, `KeyboardGeometry`, `InputModeScript`), with architecture-specific glue in `android/src/newarch` and `android/src/oldarch`.
+- Native module: `ios/TenTapKeyboard.mm` and `android/src/main/java/com/tentap/` (`TenTapKeyboardModule`, `KeyboardGeometry`, `InputModeScript`), with architecture-specific glue in `android/src/newarch` and `android/src/oldarch`. `tentap.podspec` (CocoaPods) and `Package.swift` (Swift Package Manager, React Native 0.88+) build the same iOS sources; change both together.
 - Codegen spec: `src/specs/NativeTenTapKeyboard.ts` (`codegenConfig` in `package.json`). It is a frozen contract: `yarn check:codegen` compares it, and the hand-written old-architecture Java spec, with the expected method list.
 - Editor bundles: `src/simpleWebEditor/` is the built-in editor page. `yarn editor:build` turns it into `src/simpleWebEditor/build/editorHtml.js`. `src/webEditorUtils/` is the `@10play/tentap-editor/web` entry for custom bundles (built to `lib-web/`).
 - Tests: Jest (`*.test.ts(x)`) covers the native side; Vitest (`*.vitest.ts(x)`) covers the web runtime and `scripts/`. Compatibility fixtures, such as 1.0 and 0.7 bundles and the advanced template, live in `test/fixtures/`.
@@ -29,6 +29,7 @@ yarn test:web                 # Vitest, web runtime and scripts
 yarn e2e:web                  # Playwright against e2e-web
 yarn check:codegen            # codegen spec contract
 yarn check:bundle             # Metro bundles the packed library without react-dom ([--tarball <tgz>])
+yarn check:swiftpm            # Package.swift product name, defines and publishing (needs Swift)
 node scripts/size-budget.js   # editor bundle size budget
 yarn docs:llms                # regenerate website/static/llms.txt and llms-full.txt (CI runs yarn check:llms)
 yarn workspace website build  # docs build; also checks links and anchors
