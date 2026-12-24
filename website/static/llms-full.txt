@@ -291,14 +291,14 @@ If your project uses Swift Package Manager, also follow [Swift Package Manager](
 
 The [advanced setup](https://10play.github.io/10tap-editor/docs/setup/advancedSetup) also needs a development build.
 
+Now you're ready to add tentap to your app! Continue with [Keyboard and caret](https://10play.github.io/10tap-editor/docs/setup/keyboard) for the screen layout, or jump to the [basic example](https://10play.github.io/10tap-editor/docs/examples/basic).
+
 ## Swift Package Manager
 
 CocoaPods keeps working as before. iOS apps that use React Native's Swift Package Manager setup instead need **React Native 0.88 or newer** and **react-native-webview 17.2.0 or newer**, the first version with Swift Package Manager support.
 
 - **React Native CLI:** after installing or upgrading, run `npx react-native spm update` instead of `pod install`.
 - **Expo SDK 59 or newer**, with `ios.useCocoaPods` set to `false` in the app config: run `npx expo install react-native-webview@^17.2.0`, because Expo may pick an older version. Then run `npx expo prebuild`.
-
-Now you're ready to add tentap to your app! Continue with [Keyboard and caret](https://10play.github.io/10tap-editor/docs/setup/keyboard) for the screen layout, or jump to the [basic example](https://10play.github.io/10tap-editor/docs/examples/basic).
 
 ## Requirements
 
