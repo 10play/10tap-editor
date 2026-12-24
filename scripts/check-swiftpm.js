@@ -7,7 +7,7 @@
  * - React Native asks library manifests to define RCT_NEW_ARCH_ENABLED for C and
  *   C++. Without the C++ one the app still builds, but TenTapKeyboard.mm compiles
  *   its old-architecture code.
- * - npm must publish the manifest.
+ * - npm must publish the manifest (package.json#files).
  *
  * Usage: node scripts/check-swiftpm.js
  */
@@ -38,7 +38,9 @@ const evaluateManifest = () => {
 
 const main = () => {
   const errors = [];
-  const { name, swiftpmConfig } = require(path.join(root, 'package.json'));
+  const { name, files, swiftpmConfig } = require(
+    path.join(root, 'package.json')
+  );
   const { products, targets } = evaluateManifest();
 
   const product = products.find((p) => p.name === swiftpmConfig.name);
@@ -61,13 +63,7 @@ const main = () => {
     }
   }
 
-  const packed = run('npm', [
-    'pack',
-    '--dry-run',
-    '--json',
-    '--ignore-scripts',
-  ]);
-  if (!JSON.stringify(packed).includes('"path":"Package.swift"')) {
+  if (!files.includes('Package.swift')) {
     errors.push(`${name} does not publish Package.swift`);
   }
 
